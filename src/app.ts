@@ -1,16 +1,15 @@
 import express, { Express } from "express";
-import eventsRoutes from "./api/v1/routes/eventRoutes";
+import projectRoutes from "./api/v1/routes/projectRoutes";
 import morgan from "morgan";
+import adminRoutes from "./api/v1/routes/adminRoutes";
+import errorHandler from "./api/v1/middleware/errorHandler";
 
 // Initialize Express application
 const app: Express = express();
 
-app.use(express.json());
-
 // Use Morgan for HTTP request logging
 app.use(morgan("combined"));
-
-app.use("/api/v1/events", eventsRoutes);
+app.use(express.json());
 
 // Define a route
 app.get("/", (req, res) => {
@@ -25,5 +24,12 @@ app.get("/api/v1/health", (req, res) => {
         version: "1.0.0",
     });
 });
+
+app.use("/api/v1", projectRoutes);
+
+app.use("/api/v1/admin", adminRoutes);
+
+app.use(errorHandler);
+
 
 export default app;

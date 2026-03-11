@@ -1,16 +1,14 @@
-import { initializeApp, cert, ServiceAccount } from "firebase-admin/app";
+import { initializeApp, cert } from "firebase-admin/app";
+import { getAuth, Auth } from "firebase-admin/auth";
 import { getFirestore, Firestore } from "firebase-admin/firestore";
 
-import * as serviceAccount from "./serviceKey.json";
+const serviceAccount = require("../config/serviceKey.json");
 
-// Initialize the Firebase app with the service account credentials
-// This step is necessary before you can use any Firebase services
 initializeApp({
-    credential: cert(serviceAccount as ServiceAccount),
+    credential: cert(serviceAccount),
 });
 
-// Get a reference to the Firestore service
-// This creates a Firestore instance that you can use to interact with your database
+const auth: Auth = getAuth();
 const db: Firestore = getFirestore();
 
-export { db };
+export { auth, db };
