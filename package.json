@@ -14,18 +14,28 @@
     "license": "ISC",
     "description": "",
     "dependencies": {
+<<<<<<< HEAD
         "@types/morgan": "^1.9.10",
         "express": "^5.2.1",
         "firebase-admin": "^13.7.0",
         "joi": "^18.0.2",
         "morgan": "^1.10.1"
+=======
+        "express": "^5.2.1"
+>>>>>>> 1a75c6f7cdd3b5e141c10bd12637bfab31537327
     },
     "devDependencies": {
         "@types/express": "^5.0.6",
         "@types/jest": "^29.5.14",
+<<<<<<< HEAD
         "@types/node": "^22.19.15",
         "@types/supertest": "^6.0.3",
         "jest": "^30.3.0",
+=======
+        "@types/node": "^22.19.11",
+        "@types/supertest": "^6.0.3",
+        "jest": "^30.2.0",
+>>>>>>> 1a75c6f7cdd3b5e141c10bd12637bfab31537327
         "supertest": "^7.2.2",
         "ts-jest": "^29.4.6",
         "ts-node": "^10.9.2",
