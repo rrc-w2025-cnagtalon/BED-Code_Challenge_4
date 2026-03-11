@@ -1,2 +1,7 @@
 node_modules/
 dist/
+<<<<<<< HEAD
+serviceKey.json
+
+=======
+>>>>>>> 1a75c6f7cdd3b5e141c10bd12637bfab31537327
